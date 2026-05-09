@@ -1,0 +1,313 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  color: #1f2328;
+  background: #f6f8fa;
+}
+
+button {
+  font: inherit;
+  padding: 6px 12px;
+  border: 1px solid #d0d7de;
+  background: #ffffff;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #1f2328;
+  transition:
+    background 120ms ease,
+    border-color 120ms ease;
+}
+button:hover:not(:disabled) {
+  background: #f3f4f6;
+  border-color: #afb8c1;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #ffffff;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #d0d7de;
+  background: #ffffff;
+}
+
+.toolbar__name {
+  font-size: 16px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 4px 8px;
+  border-radius: 6px;
+  min-width: 200px;
+}
+.toolbar__name:hover,
+.toolbar__name:focus {
+  border-color: #d0d7de;
+  background: #ffffff;
+  outline: none;
+}
+
+.toolbar__status {
+  font-size: 12px;
+  color: #6e7781;
+  min-width: 140px;
+}
+.toolbar__status[data-status="saved"] {
+  color: #1a7f37;
+}
+.toolbar__status[data-status="error"] {
+  color: #cf222e;
+}
+.toolbar__status[data-status="saving"] {
+  color: #9a6700;
+}
+
+.toolbar__spacer {
+  flex: 1;
+}
+
+.formula-bar {
+  display: flex;
+  align-items: center;
+  padding: 6px 16px;
+  border-bottom: 1px solid #d0d7de;
+  gap: 8px;
+  background: #fbfcfd;
+}
+.formula-bar__ref {
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 60px;
+  color: #1f2328;
+}
+.formula-bar__divider {
+  width: 1px;
+  height: 18px;
+  background: #d0d7de;
+}
+.formula-bar__input {
+  flex: 1;
+  border: 1px solid transparent;
+  background: transparent;
+  font: inherit;
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  padding: 4px 8px;
+  border-radius: 4px;
+  outline: none;
+}
+.formula-bar__input:focus {
+  border-color: #0969da;
+  background: #ffffff;
+}
+.formula-bar__error {
+  color: #cf222e;
+  font-size: 12px;
+  max-width: 360px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.grid-wrap {
+  flex: 1;
+  overflow: auto;
+  background: #ffffff;
+}
+
+.grid {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+}
+
+.grid th,
+.grid td {
+  border-right: 1px solid #e1e4e8;
+  border-bottom: 1px solid #e1e4e8;
+  padding: 0;
+}
+
+.grid thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #f6f8fa;
+  color: #6e7781;
+  font-weight: 500;
+  height: 24px;
+  min-width: 100px;
+  text-align: center;
+}
+.grid .row-header {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: #f6f8fa;
+  color: #6e7781;
+  font-weight: 500;
+  width: 40px;
+  min-width: 40px;
+  text-align: center;
+}
+.grid .corner {
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  background: #f6f8fa;
+  width: 40px;
+  min-width: 40px;
+}
+.grid .col-header {
+  min-width: 100px;
+}
+
+.cell-td {
+  padding: 0;
+  width: 100px;
+  height: 28px;
+}
+
+.cell {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  cursor: cell;
+  position: relative;
+  min-height: 28px;
+  user-select: none;
+}
+.cell--active {
+  outline: 2px solid #0969da;
+  outline-offset: -2px;
+  background: #ddf4ff33;
+  z-index: 1;
+}
+.cell--pointer {
+  outline: 2px dashed #1a7f37;
+  outline-offset: -2px;
+  background: #dafbe122;
+  z-index: 1;
+  animation: marquee 1s linear infinite;
+}
+@keyframes marquee {
+  0% {
+    outline-offset: -2px;
+  }
+  50% {
+    outline-offset: -3px;
+  }
+  100% {
+    outline-offset: -2px;
+  }
+}
+.cell--error {
+  color: #cf222e;
+}
+.cell--error::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 6px;
+  height: 6px;
+  background: #cf222e;
+  border-radius: 50%;
+}
+.cell--number {
+  justify-content: flex-end;
+  padding-right: 8px;
+}
+
+.cell-display {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+.cell-input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: #ffffff;
+  outline: 2px solid #0969da;
+  outline-offset: -2px;
+  padding: 0 6px;
+  font: inherit;
+}
+
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(31, 35, 40, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.dialog {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 8px;
+  min-width: 460px;
+  max-width: 90vw;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+.dialog h2 {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+}
+.dialog p {
+  margin: 0 0 16px 0;
+  color: #6e7781;
+}
+.dialog__row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.dialog__input {
+  flex: 1;
+  padding: 6px 10px;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  font: inherit;
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+}
+.dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.empty-state {
+  padding: 32px;
+  text-align: center;
+  color: #6e7781;
+}
